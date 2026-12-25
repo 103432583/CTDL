@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTDL · Drone Swarm MST</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <div><p class="brand">CTDL / DRONE SWARM MST</p><h1>Cây khung nhỏ nhất<br>cho đàn drone</h1></div>
+    <span class="runtime"><span></span> Python · Chạy cục bộ</span>
+  </div>
+</header>
+<main class="shell">
+  <nav class="tabs" role="tablist" aria-label="Chức năng dự án">
+    <button id="tab-demo" role="tab" aria-controls="demo" aria-selected="true">Mô phỏng 3D</button>
+    <button id="tab-trace" role="tab" aria-controls="trace" aria-selected="false" tabindex="-1">Từng bước Binomial Heap</button>
+    <button id="tab-recovery" role="tab" aria-controls="recovery" aria-selected="false" tabindex="-1">Hợp nhất và sự cố</button>
+    <button id="tab-bench" role="tab" aria-controls="bench" aria-selected="false" tabindex="-1">Thực nghiệm</button>
+  </nav>
+  <section id="demo" class="panel" role="tabpanel" aria-labelledby="tab-demo">
+    <div class="workspace">
+      <form id="demo-form" class="card controls">
+        <h2>Cấu hình đàn drone</h2>
+        <label>Đội hình<select name="formation"><option value="sphere">Hình cầu 3D</option><option value="helix">Xoắn ốc kép 3D</option><option value="grid3d">Khối lập phương 3D</option><option value="multi_cluster">Đa tiểu đội</option><option value="random3d">Ngẫu nhiên 3D</option></select></label>
+        <label>Số lượng drone<input name="n" type="number" min="50" max="5000" step="50" value="1000" required></label>
+        <label>Thuật toán<select name="algo"><option value="prim_binomial">Prim + Binomial Heap</option><option value="prim_binomial_cached">Prim + Min-Cached Binomial</option><option value="prim_binary">Prim + Indexed Binary Heap</option><option value="prim_fibonacci">Prim + Fibonacci Heap</option><option value="mst_mergeable_binomial">MST dùng heap hợp nhất</option></select></label>
+        <label>Mô hình trọng số<select name="weight"><option value="euclidean">Khoảng cách Euclid</option><option value="rf_pathloss">Suy hao RF</option><option value="energy_battery">Năng lượng và pin</option></select></label>
+        <div class="inline-fields"><label>Tô màu theo<select name="color"><option value="hop">Số chặng</option><option value="battery">Mức pin</option><option value="cluster">Cụm</option></select></label><label>Seed<input name="seed" type="number" min="0" max="4294967295" value="42" required></label></div>
+        <button class="primary" type="submit">Chạy thuật toán</button>
+        <p id="demo-status" class="status" role="status"></p>
+      </form>
+      <div class="visual-column">
+        <div id="demo-metrics" class="metrics" aria-live="polite"></div>
+        <div class="card viewer">
+          <div class="card-head"><h2>Đồ thị cây khung</h2><button class="secondary reset" type="button" data-reset="demo-canvas">Đặt lại góc nhìn</button></div>
+          <div class="plot"><canvas id="demo-canvas" aria-label="Đàn drone và cạnh của cây khung nhỏ nhất"></canvas><div class="plot-tip" hidden></div></div>
+          <div class="plot-foot"><span><i class="dot root"></i> Gốc <i class="dot"></i> Drone <i class="edge"></i> Cạnh MST</span><span>Kéo để xoay · Cuộn để thu phóng</span></div>
+        </div>
+        <details class="card facts"><summary>Thống kê thao tác heap</summary><div id="demo-stats" class="metrics"></div></details>
+      </div>
+    </div>
+  </section>
+  <section id="trace" class="panel" role="tabpanel" aria-labelledby="tab-trace" hidden>
+    <form id="trace-form" class="card toolbar">
+      <label>Đồ thị minh họa<select name="formation"><option value="example6">Ví dụ chuẩn 6 drone</option><option value="sphere">Đội hình cầu nhỏ 3D</option><option value="random3d">Đàn nhỏ 3D ngẫu nhiên</option></select></label>
+      <label>Số drone mô phỏng<input name="n" type="number" min="6" max="16" value="10" required></label>
+      <button class="primary" type="submit">Sinh vết thực thi</button><p id="trace-status" class="status" role="status"></p>
+    </form>
+    <div class="card step-card">
+      <label for="trace-step">Chọn bước thực thi Prim</label>
+      <div class="step-controls"><button class="secondary" id="step-back" type="button">Bước trước</button><input id="trace-step" type="range" min="0" max="6" value="0"><button class="secondary" id="step-next" type="button">Bước sau</button></div>
+      <div id="trace-meta" class="metrics" aria-live="polite"></div>
+      <p id="trace-description" role="status"></p>
+    </div>
+    <div class="pair">
+      <div class="card viewer"><div class="card-head"><h2>Cây đang xây dựng</h2><button class="secondary reset" data-reset="trace-canvas" type="button">Đặt lại góc nhìn</button></div><div class="plot compact"><canvas id="trace-canvas" aria-label="Các cạnh Prim đã chọn tại bước hiện tại"></canvas><div class="plot-tip" hidden></div></div><div class="plot-foot">Cạnh mờ là cạnh đầu vào · Cạnh sáng đã vào MST</div></div>
+      <div class="card viewer"><div class="card-head"><h2>Rừng cây nhị thức</h2></div><div class="forest-wrap" id="forest-wrap"><canvas id="forest-canvas" aria-label="Rừng cây nhị thức tại bước hiện tại"></canvas></div><div class="plot-foot">Mỗi nút hiển thị ID drone và khóa hiện tại</div></div>
+    </div>
+    <div class="card data-card"><h2>Vết chọn cạnh</h2><div class="table-scroll" id="trace-table"></div></div>
+  </section>
+  <section id="recovery" class="panel" role="tabpanel" aria-labelledby="tab-recovery" hidden>
+    <div class="pair">
+      <div class="card scenario">
+        <h2>Hợp nhất cụm</h2>
+        <form id="merge-form"><div class="inline-fields"><label>Tổng số drone<input name="n" type="number" min="200" max="3000" step="200" value="1000" required></label><label>Số cụm<input name="clusters" type="number" min="2" max="10" value="6" required></label></div><button type="submit" class="primary">Chạy hợp nhất</button><p id="merge-status" class="status" role="status"></p></form>
+        <div id="merge-results" hidden><div class="metrics" id="merge-metrics"></div><div class="plot compact"><canvas id="merge-canvas" aria-label="Cây khung sau hợp nhất cụm"></canvas><div class="plot-tip" hidden></div></div><div class="plot-foot">Tô màu theo cụm · Kéo để xoay</div></div>
+      </div>
+      <div class="card scenario">
+        <h2>Khôi phục sự cố</h2>
+        <form id="fault-form"><div class="inline-fields"><label>Số drone<input name="n" type="number" min="100" max="2000" step="100" value="500" required></label><label>Drone hỏng (%)<input name="fail_pct" type="number" min="1" max="10" value="3" required></label></div><button type="submit" class="primary">Giả lập sự cố</button><p id="fault-status" class="status" role="status"></p></form>
+        <div id="fault-results" hidden><div class="metrics" id="fault-metrics"></div><div class="plot compact"><canvas id="fault-canvas" aria-label="Drone hỏng và cầu nối mới"></canvas><div class="plot-tip" hidden></div></div><div class="plot-foot">Drone hỏng màu đỏ · Cầu mới màu xanh lá</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="bench" class="panel" role="tabpanel" aria-labelledby="tab-bench" hidden>
+    <div class="card toolbar"><label>Nguồn thực nghiệm<select id="bench-source"><option value="original">C++ · Số liệu gốc</option><option value="python">Python · Số liệu chạy lại</option></select></label><p class="status" id="bench-status" role="status"></p></div>
+    <div class="metrics" id="bench-metrics"></div>
+    <div class="chart-grid" id="bench-charts"></div>
+    <div class="card data-card"><h2>Dữ liệu CSV</h2><div class="csv-controls"><label>Chọn tập dữ liệu<select id="bench-dataset"></select></label><a id="csv-download" class="secondary" download>Tải CSV</a></div><div class="table-scroll" id="bench-table"></div></div>
+  </section>
+</main>
+</body>
+</html>

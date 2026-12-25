@@ -1,0 +1,5 @@
+N,theory_max_trees,observed_max_trees,total_links_on_n_inserts,avg_links_per_insert
+64,7,6,63,0.98438
+127,7,7,120,0.94488
+255,8,8,247,0.96863
+500,9,8,494,0.988

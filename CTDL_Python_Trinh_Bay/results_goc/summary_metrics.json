@@ -1,0 +1,9 @@
+{
+  "exp1_prim_binomial_r2": 0.964884,
+  "exp1_slope_ns_per_unit": 32.4883,
+  "exp1_intercept_ms": -0.64172,
+  "exp1_c_ratio_mean_ns": 29.824,
+  "exp1_c_ratio_std_ns": 6.561,
+  "exp3a_max_speedup_binomial_vs_binary": 262.78,
+  "exp3b_max_speedup_binomial_vs_binary": 1.01
+}

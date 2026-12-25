@@ -1,0 +1,394 @@
+{
+  "algorithm": "prim_binomial",
+  "num_vertices": 6,
+  "num_edges": 11,
+  "root_id": 0,
+  "radio_range": 14.0,
+  "weight_model": "euclidean",
+  "total_weight": 31.2094,
+  "total_distance": 31.2094,
+  "max_hop_depth": 4,
+  "max_degree": 3,
+  "connected_vertices": 6,
+  "is_connected": true,
+  "elapsed_ms": 0.6451,
+  "stats": {
+    "inserts": 6,
+    "extract_mins": 6,
+    "decrease_keys": 9,
+    "unions": 10,
+    "links": 6,
+    "key_swaps": 5,
+    "comparisons": 27,
+    "max_root_list_len": 2
+  },
+  "drones": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 10.0,
+      "battery": 1.0,
+      "cluster": 0
+    },
+    {
+      "id": 1,
+      "x": 6.0,
+      "y": 0.0,
+      "z": 10.0,
+      "battery": 0.92,
+      "cluster": 0
+    },
+    {
+      "id": 2,
+      "x": 0.0,
+      "y": 8.0,
+      "z": 10.0,
+      "battery": 0.85,
+      "cluster": 0
+    },
+    {
+      "id": 3,
+      "x": 6.0,
+      "y": 8.0,
+      "z": 10.0,
+      "battery": 0.78,
+      "cluster": 0
+    },
+    {
+      "id": 4,
+      "x": 10.0,
+      "y": 4.0,
+      "z": 13.0,
+      "battery": 0.65,
+      "cluster": 0
+    },
+    {
+      "id": 5,
+      "x": 3.0,
+      "y": 12.0,
+      "z": 14.0,
+      "battery": 0.9,
+      "cluster": 0
+    }
+  ],
+  "mst_edges": [
+    {
+      "u": 0,
+      "v": 1,
+      "w": 6.0,
+      "d": 6.0
+    },
+    {
+      "u": 1,
+      "v": 4,
+      "w": 6.4031,
+      "d": 6.4031
+    },
+    {
+      "u": 4,
+      "v": 3,
+      "w": 6.4031,
+      "d": 6.4031
+    },
+    {
+      "u": 3,
+      "v": 2,
+      "w": 6.0,
+      "d": 6.0
+    },
+    {
+      "u": 3,
+      "v": 5,
+      "w": 6.4031,
+      "d": 6.4031
+    }
+  ],
+  "graph_edges": [
+    {
+      "u": 0,
+      "v": 1,
+      "w": 6.0,
+      "d": 6.0
+    },
+    {
+      "u": 0,
+      "v": 2,
+      "w": 8.0,
+      "d": 8.0
+    },
+    {
+      "u": 0,
+      "v": 3,
+      "w": 10.0,
+      "d": 10.0
+    },
+    {
+      "u": 1,
+      "v": 2,
+      "w": 10.0,
+      "d": 10.0
+    },
+    {
+      "u": 1,
+      "v": 3,
+      "w": 8.0,
+      "d": 8.0
+    },
+    {
+      "u": 1,
+      "v": 4,
+      "w": 6.4031,
+      "d": 6.4031
+    },
+    {
+      "u": 2,
+      "v": 3,
+      "w": 6.0,
+      "d": 6.0
+    },
+    {
+      "u": 2,
+      "v": 5,
+      "w": 6.4031,
+      "d": 6.4031
+    },
+    {
+      "u": 3,
+      "v": 4,
+      "w": 6.4031,
+      "d": 6.4031
+    },
+    {
+      "u": 3,
+      "v": 5,
+      "w": 6.4031,
+      "d": 6.4031
+    },
+    {
+      "u": 4,
+      "v": 5,
+      "w": 10.6771,
+      "d": 10.6771
+    }
+  ],
+  "trace": [
+    {
+      "step": 0,
+      "extracted_u": -1,
+      "parent_u": -1,
+      "edge_weight": 0.0,
+      "heap_size": 6,
+      "decreased": [],
+      "forest": [
+        {
+          "id": 4,
+          "key": "inf",
+          "degree": 1,
+          "children": [
+            {
+              "id": 5,
+              "key": "inf",
+              "degree": 0,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "key": 0.0,
+          "degree": 2,
+          "children": [
+            {
+              "id": 2,
+              "key": "inf",
+              "degree": 1,
+              "children": [
+                {
+                  "id": 3,
+                  "key": "inf",
+                  "degree": 0,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "key": "inf",
+              "degree": 0,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "extracted_u": 0,
+      "parent_u": -1,
+      "edge_weight": 0.0,
+      "heap_size": 5,
+      "decreased": [
+        1,
+        2,
+        3
+      ],
+      "forest": [
+        {
+          "id": 1,
+          "key": 6.0,
+          "degree": 0,
+          "children": []
+        },
+        {
+          "id": 2,
+          "key": 8.0,
+          "degree": 2,
+          "children": [
+            {
+              "id": 3,
+              "key": 10.0,
+              "degree": 1,
+              "children": [
+                {
+                  "id": 4,
+                  "key": "inf",
+                  "degree": 0,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "key": "inf",
+              "degree": 0,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "extracted_u": 1,
+      "parent_u": 0,
+      "edge_weight": 6.0,
+      "heap_size": 4,
+      "decreased": [
+        3,
+        4
+      ],
+      "forest": [
+        {
+          "id": 4,
+          "key": 6.4031,
+          "degree": 2,
+          "children": [
+            {
+              "id": 2,
+              "key": 8.0,
+              "degree": 1,
+              "children": [
+                {
+                  "id": 3,
+                  "key": 8.0,
+                  "degree": 0,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "key": "inf",
+              "degree": 0,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "extracted_u": 4,
+      "parent_u": 1,
+      "edge_weight": 6.4031,
+      "heap_size": 3,
+      "decreased": [
+        3,
+        5
+      ],
+      "forest": [
+        {
+          "id": 5,
+          "key": 10.6771,
+          "degree": 0,
+          "children": []
+        },
+        {
+          "id": 3,
+          "key": 6.4031,
+          "degree": 1,
+          "children": [
+            {
+              "id": 2,
+              "key": 8.0,
+              "degree": 0,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "extracted_u": 3,
+      "parent_u": 4,
+      "edge_weight": 6.4031,
+      "heap_size": 2,
+      "decreased": [
+        2,
+        5
+      ],
+      "forest": [
+        {
+          "id": 2,
+          "key": 6.0,
+          "degree": 1,
+          "children": [
+            {
+              "id": 5,
+              "key": 6.4031,
+              "degree": 0,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "extracted_u": 2,
+      "parent_u": 3,
+      "edge_weight": 6.0,
+      "heap_size": 1,
+      "decreased": [],
+      "forest": [
+        {
+          "id": 5,
+          "key": 6.4031,
+          "degree": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "extracted_u": 5,
+      "parent_u": 3,
+      "edge_weight": 6.4031,
+      "heap_size": 0,
+      "decreased": [],
+      "forest": []
+    }
+  ]
+}

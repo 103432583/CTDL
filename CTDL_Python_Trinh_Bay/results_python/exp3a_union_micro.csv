@@ -1,0 +1,5 @@
+total_elements,num_clusters,cluster_size,heap_type,trials,mean_ms,std_ms,unions,links,comparisons
+1000,20,50,binomial,2,0.04456,0.00603,69,101,358
+1000,20,50,binary,2,2.34617,0.06638,19,0,11306
+2000,40,50,binomial,2,0.09537,0.00945,89,161,568
+2000,40,50,binary,2,8.74281,0.21396,39,0,42684

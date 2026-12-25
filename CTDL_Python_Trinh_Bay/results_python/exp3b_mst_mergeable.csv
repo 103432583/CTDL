@@ -1,0 +1,5 @@
+N,E,algorithm,trials,mean_ms,std_ms,unions,links,comparisons,total_weight
+200,2654,mst_mergeable_binomial,2,27.74496,2.07965,7855,22037,71714,1681.4015
+200,2654,mst_mergeable_binary,2,43.25769,9.31172,199,0,100884,1681.4015
+500,8574,mst_mergeable_binomial,2,115.61763,5.79743,26180,95182,309704,3960.1871
+500,8574,mst_mergeable_binary,2,181.44358,38.34057,499,0,444313,3960.1871
